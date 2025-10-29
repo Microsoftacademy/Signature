@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Signature</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Allura&family=Arizonia&family=Caveat&family=Cookie&family=Damion&family=Dancing+Script&family=Great+Vibes&family=Italianno&family=Kalam&family=Marck+Script&family=Monsieur+La+Doulaise&family=Mountains+of+Christmas&family=Mr+De+Haviland&family=Norican&family=Pacifico&family=Parisienne&family=Pinyon+Script&family=Rochester&family=Sacramento&family=Satisfy&family=Send+Flowers&family=Style+Script&family=Yellowtail&family=Zeyada&display=swap" rel="stylesheet">
+
+  <style>
+    /* ======== CSS MERGED ======== */
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f4f4f9;
+      color: #333;
+      margin: 0;
+      padding: 20px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    header {
+      text-align: center;
+      border-bottom: 1px solid #e0e0e0;
+      padding-bottom: 20px;
+      margin-bottom: 30px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+      color: #2c3e50;
+    }
+
+    .input-section {
+      margin-bottom: 40px;
+    }
+
+    .input-section label {
+      display: block;
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #555;
+    }
+
+    #name-input {
+      width: 100%;
+      padding: 15px;
+      font-size: 1.2rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      box-sizing: border-box;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    #name-input:focus {
+      outline: none;
+      border-color: #007bff;
+      box-shadow: 0 0 8px rgba(0, 123, 255, 0.25);
+    }
+
+    .preview-section {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      color: #2c3e50;
+      margin-top: 0;
+      margin-bottom: 20px;
+    }
+
+    #main-preview-box {
+      background-color: #fdfdfd;
+      border: 1px dashed #ccc;
+      border-radius: 8px;
+      padding: 20px;
+      min-height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+
+    #main-preview {
+      font-size: 4rem;
+      color: #000;
+      font-family: 'Great Vibes', cursive;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+      background-color: #007bff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.2s;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+      transform: translateY(-2px);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    #font-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 25px;
+    }
+
+    .font-box {
+      background-color: #fff;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .font-box:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+      z-index: 10;
+    }
+
+    .font-preview {
+      min-height: 80px;
+      font-size: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      overflow: hidden;
+      white-space: nowrap;
+      color: #000;
+      margin-bottom: 15px;
+    }
+
+    .font-info {
+      font-size: 0.9rem;
+      color: #666;
+      margin-bottom: 15px;
+      border-top: 1px solid #eee;
+      padding-top: 10px;
+    }
+
+    .download-font-btn {
+      background-color: #28a745;
+      align-self: center;
+    }
+
+    .download-font-btn:hover {
+      background-color: #218838;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>My Signature</h1>
+      <p>Type your name below and choose your favorite style.</p>
+    </header>
+
+    <section class="input-section">
+      <label for="name-input">Type Your Name</label>
+      <input type="text" id="name-input" placeholder="e.g., John Smith" autocomplete="off">
+    </section>
+
+    <section class="preview-section">
+      <h2>Live Preview</h2>
+      <div id="main-preview-box">
+        <div id="main-preview">Your Signature</div>
+      </div>
+      <button id="download-preview-btn">Download Signature (JPG)</button>
+    </section>
+
+    <section class="font-grid-section">
+      <h2>Choose a Style</h2>
+      <div id="font-grid"></div>
+    </section>
+  </div>
+
+  <canvas id="signature-canvas" style="display: none;"></canvas>
+
+  <script>
+    // ======== JS MERGED ========
+    document.addEventListener('DOMContentLoaded', () => {
+      const fonts = [
+        'Great Vibes', 'Alex Brush', 'Allura', 'Arizonia', 'Caveat', 'Cookie',
+        'Damion', 'Dancing Script', 'Italianno', 'Kalam', 'Marck Script',
+        'Monsieur La Doulaise', 'Mountains of Christmas', 'Mr De Haviland', 'Norican',
+        'Pacifico', 'Parisienne', 'Pinyon Script', 'Rochester', 'Sacramento',
+        'Satisfy', 'Send Flowers', 'Style Script', 'Yellowtail', 'Zeyada'
+      ];
+
+      const nameInput = document.getElementById('name-input');
+      const mainPreview = document.getElementById('main-preview');
+      const fontGrid = document.getElementById('font-grid');
+      const downloadPreviewBtn = document.getElementById('download-preview-btn');
+      const canvas = document.getElementById('signature-canvas');
+      const ctx = canvas.getContext('2d');
+      let selectedFont = fonts[0];
+
+      function populateFontGrid() {
+        fontGrid.innerHTML = '';
+        fonts.forEach(font => {
+          const fontBox = document.createElement('div');
+          fontBox.className = 'font-box';
+          fontBox.dataset.font = font;
+          fontBox.innerHTML = `
+            <div class="font-preview" style="font-family: '${font}', cursive;">
+              Your Signature
+            </div>
+            <div class="font-info">${font}</div>
+            <button class="download-font-btn" data-font="${font}">Download</button>
+          `;
+          fontGrid.appendChild(fontBox);
+        });
+        updateAllPreviews(nameInput.value);
+      }
+
+      function updateAllPreviews(text) {
+        const signatureText = text.trim() === '' ? 'Your Signature' : text;
+        mainPreview.textContent = signatureText;
+        document.querySelectorAll('.font-preview').forEach(preview => {
+          preview.textContent = signatureText;
+        });
+      }
+
+      function downloadAsJpg(text, font, width, height) {
+        const signatureText = text.trim() === '' ? 'Your Signature' : text;
+        const fontSize = height * 0.6;
+        ctx.font = `${fontSize}px "${font}"`;
+        const textMetrics = ctx.measureText(signatureText);
+        const actualWidth = textMetrics.width;
+        canvas.width = actualWidth + 60;
+        canvas.height = height;
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#000000';
+        ctx.font = `${fontSize}px "${font}"`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(signatureText, canvas.width / 2, canvas.height / 2);
+
+        const dataUrl = canvas.toDataURL('image/jpeg', 1.0);
+        const link = document.createElement('a');
+        link.href = dataUrl;
+        link.download = `${signatureText.replace(/\s+/g, '_')}-signature.jpg`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      }
+
+      nameInput.addEventListener('keyup', e => updateAllPreviews(e.target.value));
+
+      fontGrid.addEventListener('click', e => {
+        const target = e.target;
+        const fontBox = target.closest('.font-box');
+        if (!fontBox) return;
+        const font = fontBox.dataset.font;
+
+        if (target.classList.contains('download-font-btn')) {
+          downloadAsJpg(nameInput.value, font, 400, 150);
+        } else {
+          selectedFont = font;
+          mainPreview.style.fontFamily = `'${selectedFont}', cursive`;
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+
+      downloadPreviewBtn.addEventListener('click', () => {
+        downloadAsJpg(nameInput.value, selectedFont, 800, 300);
+      });
+
+      populateFontGrid();
+      mainPreview.style.fontFamily = `'${selectedFont}', cursive`;
+    });
+  </script>
+</body>
+</html>
